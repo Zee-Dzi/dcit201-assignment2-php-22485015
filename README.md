@@ -8,6 +8,7 @@ Student ID: 22485015
 
 Repository link: https://github.com/Zee-Dzi/dcit201-assignment2-php-22485015.git
 
+
 Running each question
 To run a question, open the terminal first.
 
@@ -26,6 +27,7 @@ For question 3,
 For question 4,
 1. Type "cd q4-abstraction" in the terminal.
 2. Then, type "php index.php" and press enter.
+
 
 Question 1 output
 
@@ -81,8 +83,29 @@ Caught: Phone number must be 10 digits starting with 0.
 Question 4 output
 
 ```
+Student ID,Name,Score
+11111111,Ama,85
+22222222,Kofi,72
+33333333,Esi,64
+Records: 3. Generated on 2026-12-28
 
+Saved to output/lab-scores.csv
+
+# Lab Scores
+
+| Student ID | Name | Score |
+| --- | --- | --- |
+| 11111111 | Ama | 85 |
+| 22222222 | Kofi | 72 |
+| 33333333 | Esi | 64 |
+
+Records: 3. Generated on 2026-12-28
+
+Saved to output/lab-scores.md
+
+Caught: Cannot instantiate abstract class ReportExporter
 ```
+
 
 Question 1
 'private' ensures that code within a class cannot be read or modified outside the class whilst 'readonly' ensures that changes cannot be made to the code at all.
@@ -107,18 +130,10 @@ Stack trace:
 getSku() is final which means it cannot be overridden by a subclass.
 
 Question 3
-checkout() takes objects that implement the PaymentMethod interface and it calls the getName and getFee getters.PHP then runs the version that belongs to the particular object's class.
-I would create a GiftVoucher class to implement PaymentMethod to support a gift voucher.
+export() is final so that all reports follow one order.
+formatHeader() and formatRow() are abstract because each format must supply its own version. The interface states what any exporter can do, the abstract class holds the shared state and steps, and the trait provides a reusable stamp() method that any class could use.
 
 Question 4
-```
-NotificationTest.java:7: error: Notification is abstract; cannot be instantiated
-        new Notification("a", "b");
-        ^
-1 error
-```
-An abstract class contains only methods without a body which means objects cannot be created from it.
 
-Notification is an abstract class because all channels share fields, a constructor, getters and send(), but each must supply its own channel, validation and cost. Schedulable is an interface because it describes an extra ability that only SMS and email have.
 
-I used an AI tool to learn about and correct the errors I obtained when compiling my codes.
+I used an AI tool to learn about and correct the errors I obtained when compiling my codes. I also used it to learn about creating multiple classes in one file.
